@@ -94,7 +94,7 @@ DEFAULT_STOP_FILE = os.environ.get(
     "TELEGRAM_STOP_FILE", str(_APP_DIR / "telegram.bot.stop")
 )
 DEFAULT_TOKEN_FILE = os.environ.get(
-    "TELEGRAM_BOT_TOKEN_FILE", r"C:\Users\moham\.cybershield\telegram_bot_token.txt"
+    "TELEGRAM_BOT_TOKEN_FILE", str(Path.home() / ".cybershield" / "telegram_bot_token.txt")
 )
 DEFAULT_API_BASE = os.environ.get("TELEGRAM_API_BASE", "https://api.telegram.org")
 MAX_PENDING = 50
