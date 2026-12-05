@@ -116,7 +116,7 @@ output.elasticsearch:
   hosts: ["https://localhost:9200"]
   username: "${elasticsearch.username}"
   password: ${ELASTIC_PASSWORD}
-  ssl.certificate_authorities: ["C:/Users/moham/Downloads/winlogbeat-9.5.5-windows-x86_64/http_ca.crt"]
+  ssl.certificate_authorities: ["${ELASTICSEARCH_CA_CERT}"]
   pipeline: "winlogbeat-%{[agent.version]}-routing"
 
 # ------------------------------ Logstash Output -------------------------------

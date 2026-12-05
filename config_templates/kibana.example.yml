@@ -190,8 +190,8 @@ pid.file: /run/kibana/kibana.pid
 # This section was automatically generated during setup.
 elasticsearch.hosts: [https://localhost:9200]
 elasticsearch.serviceAccountToken: ${ELASTICSEARCH_SERVICE_ACCOUNT_TOKEN}
-elasticsearch.ssl.certificateAuthorities: [/var/lib/kibana/ca_1791738139836.crt]
-xpack.fleet.outputs: [{id: fleet-default-output, name: default, is_default: true, is_default_monitoring: true, type: elasticsearch, hosts: [https://localhost:9200], ca_trusted_fingerprint: 0dfb5cfe374f2de8ad373f513df41aea98af8f88a23bab105647bf3c12fcb7d3}]
+elasticsearch.ssl.certificateAuthorities: ["${KIBANA_CA_CERT_PATH}"]
+xpack.fleet.outputs: [{id: fleet-default-output, name: default, is_default: true, is_default_monitoring: true, type: elasticsearch, hosts: [https://localhost:9200], ca_trusted_fingerprint: "${ELASTICSEARCH_CA_TRUSTED_FINGERPRINT}"}]
 
 xpack.encryptedSavedObjects.encryptionKey: ${KIBANA_ENCRYPTED_SAVED_OBJECTS_KEY}
 xpack.reporting.encryptionKey: ${KIBANA_REPORTING_ENCRYPTION_KEY}
