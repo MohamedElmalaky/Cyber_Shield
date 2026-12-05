@@ -1,11 +1,11 @@
 # CYBER SHIELD — v19 Academic Release Candidate
 
-This repository contains the curated source, tests, Sigma rules, documentation, and submission materials for Cyber Shield SIEM.
+This repository contains the verified v19 release archive for Cyber Shield SIEM. The archive includes the curated source code, tests, Sigma rules, documentation, and submission materials.
 
 ## Release status
 
-Release v19 is a candidate and is NOT DEPLOYED. The relevant local regression suite passed 303 tests; a 10-test secret-fixture hygiene suite also passed. Production bot and poller deployment, real Ollama inference, automatic live workflow, and Telegram attachment delivery remain unverified.
+Release v19 is a candidate and is NOT DEPLOYED. The relevant local regression suite passed 303 tests; the secret-fixture hygiene suite passed 10 tests. Production bot and poller deployment, real Ollama inference, automatic live workflow, and Telegram attachment delivery remain unverified.
 
-The v19 archive and checksum are in releases/. v18 is preserved locally; its manifest and history are included in the source package. The v19 archive SHA-256 is recorded in releases/FINAL_RELEASE_SHA256_v19.txt; internal file hashes are in SHA256SUMS_v19.txt.
+The v19 ZIP and SHA-256 file are in the repository root. The archive contains detailed release manifests and per-file checksums. v18 remains preserved locally and its manifests/history are included in the v19 package.
 
-See RELEASE_MANIFEST_v19.json and docs/FINAL_RELEASE_MANIFEST_v19.md for validation details and limitations. Do not treat local fallback reports as AI investigations or Telegram delivery evidence.
+Do not treat local deterministic fallback reports as AI investigations or Telegram delivery evidence.
