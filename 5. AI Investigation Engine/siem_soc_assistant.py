@@ -1882,7 +1882,7 @@ def _telegram_token_file_path() -> Path:
     override = os.environ.get("TELEGRAM_BOT_TOKEN_FILE", "").strip()
     if override:
         return Path(override)
-    return Path(r"C:\Users\moham\.cybershield\telegram_bot_token.txt")
+    return Path.home() / ".cybershield" / "telegram_bot_token.txt"
 
 
 def _telegram_token_present() -> bool:
