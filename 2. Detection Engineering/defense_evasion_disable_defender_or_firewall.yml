@@ -1,0 +1,32 @@
+title: Impair Defenses - Disable Microsoft Defender Real-Time Monitoring
+id: a1e67f83-5829-4d9c-bc05-9f4a38e00404
+status: stable
+description: Detects commands or PowerShell script blocks that disable Microsoft Defender real-time monitoring, using the matching Windows telemetry source.
+references:
+  - https://attack.mitre.org/techniques/T1685/
+author: SOC Automation & Detection Engineering Team
+date: 2026-10-16
+logsource:
+  product: windows
+detection:
+  selection_defender_ps:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains|all:
+      - 'Set-MpPreference'
+      - 'DisableRealtimeMonitoring'
+  selection_defender_cmd:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.command_line|contains|all:
+      - 'Set-MpPreference'
+      - 'DisableRealtimeMonitoring'
+  condition: selection_defender_ps or selection_defender_cmd
+falsepositives:
+  - Security configuration baselines deployed by enterprise deployment tools
+level: high
+tags:
+  - attack.defense-impairment
+  - attack.t1685

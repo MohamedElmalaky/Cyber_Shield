@@ -1,0 +1,35 @@
+title: Impair Defenses - Disable Windows Host Firewall
+id: 1a725afa-c8cc-4701-8aff-0ad61387c265
+status: stable
+description: Detects netsh or PowerShell commands that disable Windows firewall profiles from process creation or PowerShell script-block telemetry.
+references:
+  - https://attack.mitre.org/techniques/T1686/003/
+author: Cyber Shield
+date: 2026-12-03
+logsource:
+  product: windows
+detection:
+  selection_firewall_process:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.executable.caseless|endswith:
+      - '\netsh.exe'
+    process.command_line|contains|all:
+      - 'advfirewall'
+      - 'set'
+      - 'off'
+  selection_firewall_ps:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains|all:
+      - 'advfirewall'
+      - 'off'
+  condition: selection_firewall_process or selection_firewall_ps
+falsepositives:
+  - Authorized firewall profile changes by administrators or configuration management
+level: high
+tags:
+  - attack.defense-impairment
+  - attack.t1686.003

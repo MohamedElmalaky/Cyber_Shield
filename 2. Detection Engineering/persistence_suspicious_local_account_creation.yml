@@ -1,0 +1,40 @@
+title: Persistence - Suspicious Local User Account Creation
+id: b2f78a94-6930-4ea1-cd16-0a5b49f10505
+status: stable
+description: Detects suspicious account creation using Security Event ID 4720, Windows process creation, or PowerShell script-block telemetry with source-specific provider and channel checks.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+author: SOC Automation & Detection Engineering Team
+date: 2026-10-16
+logsource:
+  product: windows
+detection:
+  selection_evt:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4720
+  selection_net_cmd:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.executable.caseless|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    process.command_line|contains|all:
+      - 'user'
+      - '/add'
+  selection_ps:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains:
+      - 'New-LocalUser'
+      - 'net user'
+  condition: selection_evt or selection_net_cmd or selection_ps
+falsepositives:
+  - Authorized local user provisioning during system setup or IT onboarding
+level: high
+tags:
+  - attack.persistence
+  - attack.t1136.001

@@ -1,0 +1,32 @@
+title: PowerShell Base64 Decode and Execute
+id: 9c6c1b2e-8a41-4d7f-9e52-6b3a1f8d2047
+status: experimental
+description: Detects PowerShell script-block events that decode Base64 content and execute or dynamically evaluate the decoded content.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Cyber Shield
+date: 2026-10-17
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_base64:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains:
+      - 'FromBase64String'
+      - 'FromBase64CharArray'
+  selection_execute:
+    powershell.file.script_block_text|contains:
+      - 'Invoke-Expression'
+      - 'IEX '
+      - 'ScriptBlock]::Create'
+      - 'Invoke-Command'
+  condition: selection_base64 and selection_execute
+falsepositives:
+  - Legitimate administrative scripts that decode and execute encoded content
+level: high
