@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="DEPI SIEM dossier 1.0.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Incident Report — SIGMA - Service Installation</title>
+<style>
+:root {
+  --navy:#0B1F3A; --cyan:#0E7490; --gold:#B45309; --red:#B91C1C; --green:#0F766E;
+  --ink:#0F172A; --mut:#475569; --panel:#F8FAFC; --line:#E2E8F0; --code:#F1F5F9;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#EEF2F7; color:var(--ink); font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif; font-size:15px; line-height:1.45; }
+.wrap { max-width:1040px; margin:0 auto; padding:24px 18px 48px; }
+.cover { background:var(--navy); color:#fff; border-radius:14px; padding:28px 30px; position:relative; overflow:hidden; }
+.cover:after { content:""; position:absolute; inset:0 auto auto 0; width:5px; height:100%; background:var(--cyan); }
+.cover .kicker { letter-spacing:.18em; text-transform:uppercase; color:#9FD8E3; font-size:11px; font-weight:700; }
+.cover h1 { margin:.35em 0 .1em; font-size:26px; line-height:1.25; }
+.cover .meta { color:#C9D3E0; font-size:12.5px; margin-top:8px; }
+.cover .meta code { background:#13294B; border:1px solid #274065; padding:1px 6px; border-radius:6px; font-size:11.5px; }
+.badge { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-size:12px; letter-spacing:.06em; }
+.badge.fp { background:#072E3B; color:#8FE8FF; border:1px solid #155E75; }
+.badge.tp { background:#3A0A0A; color:#FFB3B3; border:1px solid #7F1D1D; }
+.badge.inc { background:#332100; color:#FFD58A; border:1px solid #92600B; }
+.toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 22px; margin:18px 0 0; }
+.toc h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin:0 0 6px; }
+.toc ol { columns:2; margin:6px 0 0; padding-left:22px; font-size:13px; }
+.toc a { color:var(--cyan); text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+.section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:16px 0 0; page-break-inside:auto; }
+.section h2 { font-size:15px; margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid var(--navy); color:var(--navy); letter-spacing:.02em; text-transform:uppercase; }
+.section h2 .secno { color:var(--cyan); padding-right:8px; }
+.section p { margin:8px 0; }
+.kpi-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:10px 0 2px; }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kpi .l { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
+.kpi .v { font-weight:700; font-size:15px; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:13px; page-break-inside:auto; }
+tr { page-break-inside:avoid; page-break-after:auto; }
+th { text-align:left; background:var(--navy); color:#fff; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:8px 10px; }
+td, th { border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top; }
+tr:nth-child(even) td { background:#F8FAFC; } td.nowrap { white-space:nowrap; }
+code { background:var(--code); border:1px solid var(--line); padding:1px 5px; border-radius:5px; font-family:Consolas,Menlo,monospace; font-size:12px; word-break:break-all; }
+.verdict-panel { border-left:6px solid var(--cyan); background:var(--panel); border-radius:10px; padding:12px 14px; margin-top:8px; }
+.verdict-panel.tp { border-left-color:var(--red); }
+.verdict-panel.inc { border-left-color:var(--gold); }
+.callout { background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:10px 12px; font-size:13px; margin:10px 0 0; }
+.ok-note { background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:10px 12px; font-size:13px; margin:10px 0 0; }
+.pipeline { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+.pipe-step { background:var(--panel); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; font-size:11.5px; max-width:220px; }
+.pipe-step b { display:block; color:var(--navy); font-size:12px; margin-bottom:2px; }
+.pipe-step small { color:var(--mut); word-break:break-all; }
+.pipe-arrow { color:var(--cyan); font-weight:800; }
+.pipe-dim { opacity:.55; }
+details { border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:8px 0; background:#FDFDFD; }
+summary { cursor:pointer; font-weight:700; color:var(--navy); }
+ol.steps li { margin:6px 0 12px; }
+ol.steps .why, .result, .means { font-size:12.5px; color:var(--mut); }
+ol.steps .means b { color:var(--navy); }
+.rec-group { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; }
+.rec-group h3 { font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 6px; color:var(--cyan); }
+.small { font-size:11.5px; color:var(--mut); }
+@media (max-width: 760px) {
+  .kpi-strip { grid-template-columns:repeat(2,1fr); }
+  .toc ol { columns:1; }
+  .cover { padding:20px; }
+}
+@media print {
+  body { background:#fff; }
+  .wrap { padding:0; }
+  .section, .cover, .kpi, .rec-group, details, .toc { break-inside:avoid; border-radius:0; }
+  .toc { display:none; }
+  a { color:inherit; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <div class="kicker">DEPI SECURITY OPERATIONS · INCIDENT INVESTIGATION DOSSIER</div>
+  <h1>SIGMA - Service Installation</h1>
+  <span class="badge fp">FALSE_POSITIVE</span>
+  <div class="meta">
+    Alert <code>6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722</code><br>
+    Host: <code>mr-robot</code> ·
+    Event ID <code>7045</code> ·
+    Rule <code>SIGMA - Service Installation</code>
+  </div>
+</header>
+
+<nav class="toc"><h2>Contents</h2><ol><li><a href="#dossier-s1">1. Alert Summary</a></li><li><a href="#dossier-s2">2. Why the Alert Was Detected</a></li><li><a href="#dossier-s3">3. Investigation Steps</a></li><li><a href="#dossier-s4">4. Evidence</a></li><li><a href="#dossier-s5">5. Verdict and Reason</a></li><li><a href="#dossier-s6">6. Attack Path and Detection Path</a></li><li><a href="#dossier-s7">7. Recommended Actions</a></li><li><a href="#dossier-s8">8. Technical References</a></li></ol></nav>
+
+
+<section class="section" id="dossier-s1">
+  <h2><span class="secno">1</span>Alert Summary</h2>
+  <div class="kpi-strip"><div class="kpi"><div class="l">Severity</div><div class="v">high (risk 73)</div></div><div class="kpi"><div class="l">Verdict</div><div class="v">FALSE_POSITIVE</div></div><div class="kpi"><div class="l">Completeness</div><div class="v">PARTIAL</div></div><div class="kpi"><div class="l">Analyst Review</div><div class="v">REQUIRED</div></div></div>
+  <p><b>What happened in one sentence:</b> A &#x27;SIGMA - Service Installation&#x27; alert fired on host mr-robot at 15:23:41 | 3 December 2026 (Event ID 7045, severity high, risk score 73). The original event was retrieved exactly (1 document, retrieval status: complete) and records a Windows service installation: &#x27;ChatGPT&#x27; (type &#x27;user mode service …</p>
+  <p><b>Detection time:</b> 15:23:41 | 3 December 2026 ·
+     <b>Event time:</b> 15:20:16 | 3 December 2026</p>
+  <p><b>Is there evidence of malicious activity?</b> No malicious activity is evident in the retrieved evidence.</p>
+  <div class="callout">Rule matching ≠ malicious behaviour. This verdict is based on the audited triage decision, carried into the canonical investigation record — not on the raw rule firing.</div>
+</section>
+
+<section class="section" id="dossier-s2">
+  <h2><span class="secno">2</span>Why the Alert Was Detected</h2>
+  <p><b>Which rule matched:</b> SIGMA - Service Installation (<code>4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461</code>)</p>
+  <p><b>What the rule looks for:</b> Detects the installation of a Windows service, which may be associated with persistence or privilege escalation.</p>
+  <p><b>Which exact event triggered it:</b> Event ID 7045 from Service Control Manager (System), record <code>92702</code></p>
+  <p><b>Which fields matched the rule:</b><br>event.code == 7045<br>service.name == ChatGPT<br>image.path == &quot;C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\app\resources\codex-windows-sandbox-service.exe&quot;</p>
+  <p><b>Why these fields cause an alert:</b> the rule fires on the field pattern above — nothing more, nothing less. Rule logic (what the author wanted) is not the analyst's conclusion; the verdict is stated separately in Section 5.</p>
+</section>
+
+<section class="section" id="dossier-s3">
+  <h2><span class="secno">3</span>Investigation Steps</h2>
+  <p>The following steps were actually performed, in order. Nothing else was checked.</p>
+  <ol class="steps"><li><b>Retrieved the exact original event</b><br><span class="why"><b>Why:</b> Every investigation starts from the bytes the rule matched.</span><br><span class="result"><b>Result:</b> 1 document(s) fetched from the SIEM&#x27;s alerts index by document id / ancestor reference.</span><br><span class="means"><b>What it means:</b> The investigation is anchored to a real document, not to an alert summary.</span></li><li><b>Checked for related events</b><br><span class="why"><b>Why:</b> A burst of same-service events is normal for some rules.</span><br><span class="result"><b>Result:</b> Correlation search status: empty.</span><br><span class="means"><b>What it means:</b> Correlated activity, when it exists, is enumerated below; absence is not proof of benignity.</span></li><li><b>Searched the neighbourhood in time</b><br><span class="why"><b>Why:</b> Locality tells us whether the machine was doing related things at the moment of detection.</span><br><span class="result"><b>Result:</b> zero documents in window (query result, not an error)</span><br><span class="means"><b>What it means:</b> Neighbours found are listed as evidence; zero neighbours do NOT prove absence of related activity.</span></li><li><b>Evaluated the evidence and took the verdict</b><br><span class="why"><b>Why:</b> The verdict must come from the audited triage decision, not from the model&#x27;s opinion.</span><br><span class="result"><b>Result:</b> Audited verdict: FALSE_POSITIVE; AI suggested: FALSE_POSITIVE; completeness: PARTIAL.</span><br><span class="means"><b>What it means:</b> An honest, evidence-bound decision; analyst review remains possible.</span></li></ol>
+</section>
+
+<section class="section" id="dossier-s4">
+  <h2><span class="secno">4</span>Evidence</h2>
+  <table>
+    <thead><tr><th>Evidence</th><th>Observed value</th><th>Meaning</th></tr></thead>
+    <tbody><tr><td>Alert ID</td><td>6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722</td><td>Canonical alert identity (Elasticsearch document id)</td></tr><tr><td>Report ID</td><td>rpt-0692f7484038</td><td>Stable report identifier</td></tr><tr><td>Event ID</td><td>7045</td><td>Which Windows event fired</td></tr><tr><td>Record ID</td><td>92702</td><td>Specific event record on the source host</td></tr><tr><td>Provider</td><td>Service Control Manager</td><td>Which service logged the event</td></tr><tr><td>Channel</td><td>System</td><td>Log channel</td></tr><tr><td>Host</td><td>mr-robot</td><td>Machine that produced the event</td></tr><tr><td>User</td><td>SYSTEM</td><td>Account on the host (see exact fields for the machine account)</td></tr><tr><td>Service</td><td>ChatGPT</td><td>Installed service (Event 7045)</td></tr><tr><td>Service start type</td><td>auto start</td><td>Auto-start value from the event</td></tr><tr><td>Service account</td><td>LocalSystem</td><td>Account the service runs as</td></tr><tr><td>Image</td><td>&quot;C:\Program Files\WindowsApps\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\app\resources\codex-windows-sandbox-service.exe&quot;</td><td>Binary path recorded in the event</td></tr><tr><td>Process PID</td><td>1636</td><td>Service host process identifier</td></tr><tr><td>Agent</td><td>MR-ROBOT</td><td>Winlogbeat agent name</td></tr><tr><td>Rule</td><td>SIGMA - Service Installation</td><td>Sigma rule that matched</td></tr><tr><td>Rule ID</td><td>4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461</td><td>Rule identifier (verbatim)</td></tr><tr><td>Detection severity</td><td>high</td><td>Rule severity verbatim</td></tr><tr><td>Risk score</td><td>73</td><td>Rule risk score verbatim</td></tr><tr><td>Detection time</td><td>2026-12-03T13:20:16.095Z</td><td>When the rule fired (Event time)</td></tr><tr><td>Retrieval</td><td>complete — 1 document(s), truncated=False</td><td>Evidence retrieval outcome</td></tr></tbody>
+  </table>
+  <details><summary>Raw values (verbatim)</summary>
+    <pre>{
+  &quot;timestamp&quot;: &quot;2026-12-03T13:20:16.095Z&quot;,
+  &quot;event_id&quot;: &quot;7045&quot;,
+  &quot;provider&quot;: &quot;Service Control Manager&quot;,
+  &quot;channel&quot;: &quot;System&quot;,
+  &quot;category&quot;: &quot;&quot;,
+  &quot;action&quot;: &quot;None&quot;,
+  &quot;outcome&quot;: &quot;&quot;,
+  &quot;record_id&quot;: 92702,
+  &quot;computer_name&quot;: &quot;MR-ROBOT&quot;,
+  &quot;process_id&quot;: 1636,
+  &quot;service_name&quot;: &quot;ChatGPT&quot;,
+  &quot;service_type&quot;: &quot;user mode service&quot;,
+  &quot;service_start_type&quot;: &quot;auto start&quot;,
+  &quot;service_account&quot;: &quot;LocalSystem&quot;,
+  &quot;image_path&quot;: &quot;\&quot;C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\&quot;&quot;,
+  &quot;event_data&quot;: {
+    &quot;ServiceName&quot;: &quot;ChatGPT&quot;,
+    &quot;ServiceType&quot;: &quot;user mode service&quot;,
+    &quot;ImagePath&quot;: &quot;\&quot;C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\&quot;&quot;,
+    &quot;StartType&quot;: &quot;auto start&quot;,
+    &quot;AccountName&quot;: &quot;LocalSystem&quot;
+  },
+  &quot;agent&quot;: {
+    &quot;name&quot;: &quot;MR-ROBOT&quot;,
+    &quot;id&quot;: &quot;1d73e4e2-5c8b-4390-a7e2-a707e8c5efd1&quot;,
+    &quot;ephemeral_id&quot;: &quot;661abe7d-6660-4780-8849-7504b2bb5220&quot;,
+    &quot;type&quot;: &quot;winlogbeat&quot;,
+    &quot;version&quot;: &quot;9.5.5&quot;
+  }
+}</pre>
+  </details>
+</section>
+
+<section class="section" id="dossier-s5">
+  <h2><span class="secno">5</span>Verdict and Reason</h2>
+  <div class="verdict-panel fp"><p><b>Audited verdict:</b> FALSE_POSITIVE (raw triage classification: FP, confidence )</p><p><b>AI suggested:</b> FALSE_POSITIVE (confidence 0.75) — <b>agreement:</b> agree</p><p><b>Why:</b> Audited SIEM triage verdict (FP) is authoritative and must not be overridden by the model. AI assessment treated as unverified model commentary.</p></div>
+  <p><b>Supporting evidence:</b></p>
+  <ul><li>event_code: 7045</li><li>event_provider: Service Control Manager</li><li>rule: SIGMA - Service Installation</li></ul>
+  <p><b>Contradicting evidence:</b></p>
+  <ul><li>None recorded — not proof of safety; only honest emptiness.</li></ul>
+  <p><b>What is unknown:</b></p>
+  <ul><li>Signature/publisher verification of ImagePath</li><li>Installer-provenance correlation</li><li>Asset software-inventory comparison</li></ul>
+  <p class="small">Confidence:  (audited, uncalibrated) · AI confidence: 0.75 · Completeness: PARTIAL · Analyst review: REQUIRED</p>
+</section>
+
+<section class="section" id="dossier-s6">
+  <h2><span class="secno">6</span>Attack Path and Detection Path</h2>
+  <p>Detection path actually travelled for this alert (left → right):</p>
+  <div class="pipeline"><div class="pipe-step"><b>1 · Windows Event</b><small>Event ID 7045 · record 92702</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>2 · Event Fields</b><small>event.code == 7045</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>3 · Sigma Rule</b><small><code>4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461</code></small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>4 · Elasticsearch Alert</b><small>alert_id <code>6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722</code></small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>5 · Poller</b><small>siem-alert-audit (collection + dedup)</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>6 · Investigation</b><small>investigation.canonical.v3 · complete</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>7 · Verdict</b><small>FALSE_POSITIVE (audited_triage)</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>8 · Report</b><small>report_id <code>rpt-0692f7484038</code></small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>9 · Knowledge Base</b><small>/opt/cybershield-siem/kb/alerts/6a/6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722/</small></div><div class="pipe-arrow">→</div><div class="pipe-step"><b>10 · Telegram</b><small>DELIVERED (see delivery journal) — or HELD for analyst review</small></div></div>
+  <p class="small">MITRE ATT&amp;CK: T1543.003 (rule-declared; unverified for this instance)</p>
+</section>
+
+<section class="section" id="dossier-s7">
+  <h2><span class="secno">7</span>Recommended Actions</h2>
+  <div class="rec-group"><h3>Immediate action</h3><ol><li><b>[HIGH] Escalate on negative verification results</b> — Escalate if verification fails at any step.<br><span class="small">Category: Escalation · Evidence: FND-002, FND-003</span></li></ol></div><div class="rec-group"><h3>Investigation depth</h3><ol><li><b>[HIGH] Verify publisher and signature of the service binary</b> — Run Get-AuthenticodeSignature and verify the signer chain.<br><span class="small">Category: Further Investigation · Evidence: EV-001, FND-001, FND-003</span></li><li><b>[HIGH] Validate installation provenance and parent process</b> — Correlate installer telemetry + inventory before closing.<br><span class="small">Category: Further Investigation · Evidence: EV-001, FND-003</span></li></ol></div><div class="rec-group"><h3>Monitoring</h3><ol><li><b>[MEDIUM] Baseline and tamper monitoring for the service</b> — Record baseline and monitor for tampering.<br><span class="small">Category: Monitoring and Verification · Evidence: FND-001, FND-002</span></li></ol></div><div class="rec-group"><h3>Preventive improvement</h3><ol><li><b>[MEDIUM] Narrowly-scoped detection tuning with audit trail</b> — Propose a narrow exception; keep the Sigma rule enabled.<br><span class="small">Category: Detection Engineering · Evidence: EV-001, FND-001</span></li></ol></div>
+  <div class="callout">Containment, isolation or service removal require explicit owner approval. The pipeline executed nothing automatically.</div>
+</section>
+
+<section class="section" id="dossier-s8">
+  <h2><span class="secno">8</span>Technical References</h2>
+  <table>
+    <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Alert ID</td><td><code>6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722</code></td></tr>
+      <tr><td>Report ID</td><td><code>rpt-0692f7484038</code></td></tr>
+      <tr><td>Investigation ID</td><td><code>6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722</code></td></tr>
+      <tr><td>Rule ID</td><td><code>4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461</code></td></tr>
+      <tr><td>Event ID / record</td><td><code>7045</code> / <code>92702</code></td></tr>
+      <tr><td>Indices searched</td><td>.ds-winlogbeat-9.5.5-2026.11.10-000002</td></tr>
+      <tr><td>KB record</td><td><code>/opt/cybershield-siem/kb/alerts/6a/6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722/</code></td></tr>
+      <tr><td>Artifacts</td><td>SIGMA_&lt;rule&gt;_&lt;alert_id[:16]&gt;.&#8203;{pdf,html,json,md} — SHA-256 recorded in the delivery manifest (not repeated here)</td></tr>
+      <tr><td>Consistency validation</td><td>PASS — verdict <code>FALSE_POSITIVE</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small">Generated 2026-12-03T13:24:16.643226Z · model <code>qwen2.5:3b</code> · schema <code>investigation.canonical.v3</code></p>
+</section>
+
+<p class="small" style="text-align:center;margin-top:22px">DEPI SIEM · deterministic local pipeline · verdict carried from audited triage · AI output unverified · no action taken automatically</p>
+</div>
+</body>
+</html>

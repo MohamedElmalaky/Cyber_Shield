@@ -1,0 +1,709 @@
+{
+  "schema_version": "investigation.canonical.v3",
+  "generated_at": "2026-12-03T13:24:16.643226Z",
+  "report_id": "rpt-0692f7484038",
+  "investigation_id": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+  "language": "en",
+  "synthetic_note": null,
+  "model": "qwen2.5:3b",
+  "activity_context": "UNKNOWN / NOT VERIFIED",
+  "report_type": "siem_incident_report_canonical",
+  "alert": {
+    "alert_id": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+    "alert_uuid": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+    "space": "default",
+    "rule_name": "SIGMA - Service Installation",
+    "rule_id": "4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461",
+    "rule_uuid": "dc71a0c8-5a26-4ac2-bdab-3a38a2315cbb",
+    "rule_type": "query",
+    "rule_source": "sigma_import",
+    "severity": "high",
+    "risk_score": 73,
+    "status": "active",
+    "workflow_status": "open",
+    "timestamp": "2026-12-03T13:23:41.584Z",
+    "collected_at": "2026-12-03T13:23:59.057313Z",
+    "event_id": "7045",
+    "event_provider": "Service Control Manager",
+    "event_channel": "System",
+    "event_category": "",
+    "event_action": "",
+    "event_outcome": "",
+    "host": "mr-robot",
+    "agent": "MR-ROBOT",
+    "username": "SYSTEM",
+    "mitre_declared": [
+      {
+        "tactic_id": "TA0003",
+        "tactic_name": "Persistence",
+        "technique_id": "T1543.003",
+        "technique_name": "Windows Service",
+        "parent_technique_id": "T1543",
+        "parent_technique_name": "Create or Modify System Process",
+        "source": "rule_declared",
+        "mapping_confidence": "rule-author-declared; NOT a behavioural determination of THIS instance",
+        "validation_status": "UNVERIFIED — rule declaration; requires analyst validation for this instance",
+        "malice_not_proven": "True — a rule-declared MITRE mapping describes the event category; it does NOT prove malicious behaviour",
+        "supporting_evidence": [
+          [
+            "EV-001"
+          ],
+          [
+            "EV-001"
+          ],
+          [
+            "EV-001"
+          ]
+        ]
+      }
+    ]
+  },
+  "source_event_analysis": {
+    "timestamp": "2026-12-03T13:20:16.095Z",
+    "event_id": "7045",
+    "provider": "Service Control Manager",
+    "channel": "System",
+    "category": "",
+    "action": "None",
+    "outcome": "",
+    "record_id": 92702,
+    "computer_name": "MR-ROBOT",
+    "process_id": 1636,
+    "service_name": "ChatGPT",
+    "service_type": "user mode service",
+    "service_start_type": "auto start",
+    "service_account": "LocalSystem",
+    "image_path": "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"",
+    "event_data": {
+      "ServiceName": "ChatGPT",
+      "ServiceType": "user mode service",
+      "ImagePath": "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem"
+    },
+    "agent": {
+      "name": "MR-ROBOT",
+      "id": "1d73e4e2-5c8b-4390-a7e2-a707e8c5efd1",
+      "ephemeral_id": "661abe7d-6660-4780-8849-7504b2bb5220",
+      "type": "winlogbeat",
+      "version": "9.5.5"
+    }
+  },
+  "investigation_scope": {
+    "target_alert_id": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+    "investigation_id": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+    "search_window": {
+      "anchor": "2026-12-03T13:20:16.095000Z",
+      "anchor_field": "kibana.alert.original_time",
+      "from": "2026-12-03T13:10:16.095000Z",
+      "to": "2026-12-03T13:25:16.095000Z",
+      "before_s": 600,
+      "after_s": 300
+    },
+    "original_event_time": "2026-12-03T13:20:16.095Z",
+    "detection_time": null,
+    "collection_time": null,
+    "indices_searched": [
+      ".ds-winlogbeat-9.5.5-2026.11.10-000002"
+    ],
+    "data_sources": [
+      "Kibana Detection Engine signals (alert document)",
+      "Elasticsearch original event document (winlogbeat data stream)",
+      "audit.jsonl triage record (authoritative)"
+    ],
+    "search_methodology": "Bounded keyset search; exact fetch via kibana.alert.ancestors; contextual search ±600s window",
+    "correlation_methodology": "ancestors exact / strong (record_id, activity_id, process identity) / contextual (host+channel)",
+    "retrieved_document_count": 1,
+    "evidence_status": "complete",
+    "truncated": false,
+    "total_matches": 0,
+    "successful_search_no_results": false,
+    "retrieval_failure": false,
+    "retrieval_errors": [],
+    "timezone": "UTC (original values preserved)"
+  },
+  "timeline": [
+    {
+      "ts": "2026-12-03T13:20:16.095Z",
+      "tz": "UTC",
+      "event": "Windows Service installed: 'ChatGPT' (user mode service, start type: auto start, account: LocalSystem, path: \"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"); record_id 92702",
+      "host": "mr-robot",
+      "event_id": "7045",
+      "source_document_id": "m54RPKIBf8U7Suc4jryH",
+      "evidence_reference": "EV-001",
+      "relationship": "Direct trigger for the investigated alert (kibana.alert.ancestors)",
+      "kind": "directly_observed"
+    }
+  ],
+  "evidence": {
+    "items": [
+      {
+        "evidence_id": "EV-001",
+        "source_document_id": "m54RPKIBf8U7Suc4jryH",
+        "source_index": ".ds-winlogbeat-9.5.5-2026.11.10-000002",
+        "timestamp": "2026-12-03T13:20:16.095Z",
+        "event_id": "7045",
+        "host": "mr-robot",
+        "provider": "Service Control Manager",
+        "channel": "System",
+        "retrieval_method": "alert_ancestors_exact",
+        "correlation_type": "alert_ancestors_exact",
+        "correlation_strength": "exact",
+        "correlation_reason": "document _id and _index match kibana.alert.ancestors (depth 0) of alert 6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722",
+        "supports_findings": [
+          "FND-001",
+          "FND-002",
+          "FND-003"
+        ],
+        "reliability": "high",
+        "provenance": "Elasticsearch .ds-winlogbeat-9.5.5-2026.11.10-000002/_doc/m54RPKIBf8U7Suc4jryH",
+        "relationship_to_alert": "Direct trigger for the investigated alert (kibana.alert.ancestors)",
+        "coverage_status": "retrieved"
+      }
+    ],
+    "retrieval": {
+      "status": "complete",
+      "indices": [
+        ".ds-winlogbeat-9.5.5-2026.11.10-000002"
+      ],
+      "query_window": {
+        "anchor": "2026-12-03T13:20:16.095000Z",
+        "anchor_field": "kibana.alert.original_time",
+        "from": "2026-12-03T13:10:16.095000Z",
+        "to": "2026-12-03T13:25:16.095000Z",
+        "before_s": 600,
+        "after_s": 300
+      },
+      "total_matches": 0,
+      "returned_count": 1,
+      "truncated": false,
+      "retrieval_errors": [],
+      "stages": {
+        "alert_lookup": {
+          "status": "ok",
+          "indices": [
+            ".internal.alerts-security.alerts-default-000002"
+          ],
+          "document_id": "6a316b6b13ea2d6e422e24c65d5d8642988e49762d411755bb021e038f4d6722"
+        },
+        "exact_fetch": {
+          "status": "ok",
+          "retrieved": 1,
+          "errors": 0
+        },
+        "strong_search": {
+          "status": "empty",
+          "matched": 0,
+          "terms": [
+            "92702"
+          ]
+        },
+        "contextual_search": {
+          "status": "empty",
+          "note": "zero documents in window (query result, not an error)"
+        }
+      },
+      "anchors_present": true,
+      "attempted": true
+    },
+    "summary": {
+      "confirmed_observations": [
+        "Exact original event document(s) m54RPKIBf8U7Suc4jryH retrieved from .ds-winlogbeat-9.5.5-2026.11.10-000002 by direct lookup (kibana.alert.ancestors).",
+        "Contextual search over the alert channel returned zero documents inside the bounded window (a query result, not a retrieval failure).",
+        "Correlation window anchored on kibana.alert.original_time at 2026-12-03T13:20:16.095000Z and bounded to 600s before / 300s after."
+      ],
+      "missing_data": [],
+      "conflicts": [
+        "Alert timestamp and original event timestamp differ by 205s (expected detection latency; recorded, not an error)."
+      ]
+    },
+    "indices": [
+      ".ds-winlogbeat-9.5.5-2026.11.10-000002"
+    ],
+    "truncated": false,
+    "status": "complete"
+  },
+  "findings": [
+    {
+      "finding_id": "FND-001",
+      "title": "Windows service installed (observed)",
+      "technical_description": "A Windows service was installed on host MR-ROBOT: ServiceName 'ChatGPT', ServiceType 'user mode service', ImagePath '\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"', StartType 'auto start', Account 'LocalSystem'; Event ID 7045 (provider Service Control Manager, channel System), record 92702",
+      "classification": "CONFIRMED",
+      "severity": "informational",
+      "confidence_source": "Retrieved original event (direct observation)",
+      "evidence_id_refs": [
+        "EV-001"
+      ],
+      "evidence_document_ids": [
+        "m54RPKIBf8U7Suc4jryH"
+      ],
+      "security_significance": "Observed fact. Service installation is a supported indicator for persistence/privilege analysis — NOT proof of malicious intent by itself.",
+      "potential_impact": "An auto-start service executes code on host boot/logon under its configured account — carrying persistence and privilege value if unauthorised.",
+      "verification_status": "Verified as observed fact (document retrieved by direct ancestor lookup)",
+      "analyst_follow_up": "Confirm publisher/signature of the image path and installation provenance."
+    },
+    {
+      "finding_id": "FND-002",
+      "title": "Auto-start service running as LocalSystem",
+      "technical_description": "Service 'ChatGPT' is configured to start 'auto start' under account 'LocalSystem' — LocalSystem grants full local privileges and boot-time execution value.",
+      "classification": "SUPPORTED",
+      "severity": "high",
+      "confidence_source": "Retrieved original event field values",
+      "evidence_id_refs": [
+        "EV-001"
+      ],
+      "evidence_document_ids": [
+        "m54RPKIBf8U7Suc4jryH"
+      ],
+      "security_significance": "Structurally desirable properties for persistence/privilege maintenance. Presence of structure ≠ presence of abuse.",
+      "potential_impact": "Full system compromise in case of unauthorized or malicious image; silent code execution at boot under LocalSystem.",
+      "verification_status": "Structure observed; malicious/legitimate intent NOT established by this event alone",
+      "analyst_follow_up": "Verify Authenticode signature, publisher, and installer that requested the service creation."
+    },
+    {
+      "finding_id": "FND-003",
+      "title": "Malicious versus legitimate nature undetermined by current evidence",
+      "technical_description": "The single observed event does not establish abuse. No tampering, unsigned binary, anomalous parent, or confirmatory signal is present in the retrieved set — AND no benign confirmation (signature, publisher, installer, approved deployment) is present either. Absence of malicious indicators is NOT evidence of legitimacy and NOT evidence of suspicion.",
+      "classification": "UNDETERMINED",
+      "severity": "informational",
+      "confidence_source": "Evidence inventory (nothing retrieved in either direction)",
+      "evidence_id_refs": [
+        "EV-001"
+      ],
+      "evidence_document_ids": [
+        "m54RPKIBf8U7Suc4jryH"
+      ],
+      "security_significance": "Risk remains undetermined pending publisher/provenance verification; neither benign nor malicious classification is supported yet.",
+      "potential_impact": "If later confirmed malicious: local persistence with high privileges. If verified benign: no impact. Outcome depends entirely on the missing discriminators.",
+      "verification_status": "Undetermined — verification (signature/provenance) is REQUIRED before either closure or escalation",
+      "analyst_follow_up": "Authenticode/signature validation, installer provenance, service inventory diff vs baseline."
+    }
+  ],
+  "behavior_analysis": {
+    "behaviors_present": [
+      "Persistence",
+      "Execution",
+      "Privilege Escalation"
+    ],
+    "notes": [
+      "Auto-start configuration at boot/logon with LocalSystem account yields persistence and privilege-escalation value; this is the expected shape of both legitimate services and abuse. Structure does not prove intent.",
+      "No suspicious path indicator detected in the image path.",
+      "Detection rule 'SIGMA - Service Installation' describes this event category as possibly associated with persistence or privilege escalation — the rule is a category indicator, not a verdict on this instance."
+    ],
+    "not_supported": [
+      "Defense Evasion",
+      "Credential Access",
+      "Discovery",
+      "Lateral Movement",
+      "Collection",
+      "Exfiltration",
+      "Impact"
+    ]
+  },
+  "mitre": {
+    "declared_in_rule": [
+      {
+        "tactic_id": "TA0003",
+        "tactic_name": "Persistence",
+        "technique_id": "T1543.003",
+        "technique_name": "Windows Service",
+        "parent_technique_id": "T1543",
+        "parent_technique_name": "Create or Modify System Process",
+        "source": "rule_declared",
+        "mapping_confidence": "rule-author-declared; NOT a behavioural determination of THIS instance",
+        "validation_status": "UNVERIFIED — rule declaration; requires analyst validation for this instance",
+        "malice_not_proven": "True — a rule-declared MITRE mapping describes the event category; it does NOT prove malicious behaviour",
+        "supporting_evidence": [
+          [
+            "EV-001"
+          ],
+          [
+            "EV-001"
+          ],
+          [
+            "EV-001"
+          ]
+        ]
+      }
+    ],
+    "validated": [],
+    "ai_rejected": [],
+    "status": "UNVERIFIED (rule-declared, requires analyst validation for this instance)",
+    "note": "Rule-declared mappings describe the event category; they do not establish intent. No mapping is marked confirmed."
+  },
+  "verdict": {
+    "verdict": "FALSE_POSITIVE",
+    "source": "audited_triage",
+    "final_confidence_note": "See confidence handling: AI self-estimate uncalibrated; audited verdict authoritative.",
+    "audited_verdict": "FALSE_POSITIVE",
+    "audited_classification_raw": "FP",
+    "audited_confidence_raw": null,
+    "ai_verdict": "FALSE_POSITIVE",
+    "ai_classification_raw": "FP",
+    "ai_confidence_raw": 0.75,
+    "agreement": "agree",
+    "rationale": "Audited SIEM triage verdict (FP) is authoritative and must not be overridden by the model. AI assessment treated as unverified model commentary.",
+    "supporting_evidence": [
+      "event_code: 7045",
+      "event_provider: Service Control Manager",
+      "rule: SIGMA - Service Installation"
+    ],
+    "contradicting_evidence": [],
+    "missing_evidence": [
+      "Signature/publisher verification of ImagePath",
+      "Installer-provenance correlation",
+      "Asset software-inventory comparison"
+    ],
+    "decided_at": "2026-12-03T13:24:16.642876Z",
+    "reviewed_by": "pending analyst review (requires_analyst_review=true)",
+    "requires_analyst_review": true
+  },
+  "verification_status": {
+    "audited_verdict": "FALSE_POSITIVE",
+    "ai_assessment": "FALSE_POSITIVE",
+    "benign_verification": "PENDING",
+    "benign_verification_note": "A FALSE_POSITIVE verdict records the audited triage decision; it does NOT independently verify the binary/publisher/installer. Verification requires signature+provenance checks (REC-001/REC-002).",
+    "investigation_completeness": {
+      "status": "PARTIAL",
+      "detail": "retrieval complete but context is a single exact ancestor; contextual correlation returned 0 (searched, zero results — not absence of activity)"
+    },
+    "closure_readiness": "NOT_READY",
+    "closure_readiness_reason": "Benign verification incomplete (signature/provenance missing); analyst sign-off required.",
+    "analyst_review": "REQUIRED",
+    "analyst_review_note": "Audited review required before closure or any exception proposal."
+  },
+  "criticality": {
+    "detected_severity": "High",
+    "detected_risk_score": 73,
+    "assessed_criticality": "PROVISIONAL — INSUFFICIENT_DATA (Medium)",
+    "assessed_level_raw": "Medium",
+    "qualifier": "PROVISIONAL — INSUFFICIENT_DATA",
+    "urgency": "Elevated (verify within 24–48h)",
+    "potential_impact": "LocalSystem privilege with boot persistence on this host (MR-ROBOT); upstream impact unknown — asset role not retrieved.",
+    "assessment_source": "deterministic_assessment(verdict, detection_severity, privilege, persistence, signature, provenance, asset, completeness)",
+    "severity_preserved": true,
+    "factors": [
+      {
+        "factor": "detection_severity",
+        "value": "High",
+        "weight": "input",
+        "provenance": "Elasticsearch alert document (Sigma rule metadata)",
+        "uncertainty": "none — verbatim"
+      },
+      {
+        "factor": "detection_risk_score",
+        "value": 73,
+        "weight": "input",
+        "provenance": "Elasticsearch alert document (Sigma rule metadata)",
+        "uncertainty": "none — verbatim"
+      },
+      {
+        "factor": "privilege_level",
+        "value": "LocalSystem",
+        "weight": "high",
+        "provenance": "original event (winlog.event_data.AccountName)",
+        "uncertainty": "none — observed value"
+      },
+      {
+        "factor": "persistence_characteristics",
+        "value": "auto start",
+        "weight": "high",
+        "provenance": "original event (winlog.event_data.StartType)",
+        "uncertainty": "none — observed value"
+      },
+      {
+        "factor": "asset_role_exposure",
+        "value": "unknown",
+        "weight": "high (uncertain)",
+        "provenance": "NOT AVAILABLE at source — asset inventory not consulted in this retrieval",
+        "uncertainty": "high — cannot bound blast radius; assessment must degrade accordingly"
+      },
+      {
+        "factor": "evidence_of_malicious_behavior",
+        "value": "none found",
+        "weight": "high",
+        "provenance": "retrieved evidence set (single event; contextual search returned 0)",
+        "uncertainty": "absence of retrieved evidence is not proof of absence"
+      },
+      {
+        "factor": "signature_publisher_verification",
+        "value": "UNVERIFIED — not retrieved",
+        "weight": "high (uncertain)",
+        "provenance": "NOT AVAILABLE in retrieved evidence",
+        "uncertainty": "high — critical discriminator missing"
+      },
+      {
+        "factor": "installation_provenance",
+        "value": "UNVERIFIED — not retrieved",
+        "weight": "high (uncertain)",
+        "provenance": "NOT AVAILABLE in retrieved evidence",
+        "uncertainty": "high — parent installer unverified"
+      },
+      {
+        "factor": "investigation_completeness",
+        "value": "single-event retrieval (1 exact ancestor; 0 correlated neighbours in bounded window)",
+        "weight": "medium",
+        "provenance": "siem_event_pipeline (evidence.v1) — source_event_retrieval.status=complete",
+        "uncertainty": "restricted context: one event only"
+      }
+    ],
+    "rationale": "Detection HIGH + observed LocalSystem auto-start service form a structurally risky shape, but the discriminators needed for a confident call (signature/publisher, installer provenance, asset role/exposure) are NOT retrieved. Deliberately NOT rated Low on the basis of the FALSE_POSITIVE verdict alone.",
+    "limitations": [
+      "Assessment is evidence-bound to a single observed event (7045).",
+      "No signature/publisher verification exists in the retrieved evidence.",
+      "Asset role/exposure is unknown and intentionally NOT inferred.",
+      "Criticality ≠ severity; original detection severity preserved verbatim.",
+      "A FALSE_POSITIVE verdict is recorded but is NOT, by itself, proof that the binary is benign."
+    ]
+  },
+  "security_impact": {
+    "summary": "If verified benign (per current audited assessment): service operates as intended under LocalSystem with boot persistence; risk limited to availability/hardening hygiene. If NOT verified: silent persistent code execution as LocalSystem on mr-robot.",
+    "host": "mr-robot",
+    "account_exposure": "LocalSystem (highest local integrity)",
+    "persistence_vector": "Auto-start service (boot/logon execution)",
+    "scope": "Single endpoint (mr-robot); upstream exposure depends on host role and network position."
+  },
+  "recommendations": [
+    {
+      "recommendation_id": "REC-001",
+      "title": "Verify publisher and signature of the service binary",
+      "short_action": "Run Get-AuthenticodeSignature and verify the signer chain.",
+      "priority": "high",
+      "category": "Further Investigation",
+      "rationale": "Confirm whether '\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"' is a signed, genuine Xbox component before closing the alert as benign.",
+      "evidence_refs": [
+        "EV-001",
+        "FND-001",
+        "FND-003"
+      ],
+      "expected_security_benefit": "Decisive discriminator between benign installer-bundled service and trojanized component.",
+      "operational_impact": "Read-only verification; no service state change.",
+      "risk_of_no_action": "False closure of a genuine threat, or unnecessary escalation on a benign component.",
+      "required_authorization": "None required for read-only verification",
+      "execution_prerequisites": "Get-AuthenticodeSignature on the ImagePath; check signer chain and Microsoft/Xbox ownership.",
+      "verification_steps": "If invalid/missing signature or wrong publisher → escalate per REC-005; if valid MicrosoftXbox chain → document closure as FP-verified.",
+      "rollback_or_alternative": "Hash the binary and review against threat intel; do not delete."
+    },
+    {
+      "recommendation_id": "REC-002",
+      "title": "Validate installation provenance and parent process",
+      "short_action": "Correlate installer telemetry + inventory before closing.",
+      "priority": "high",
+      "category": "Further Investigation",
+      "rationale": "Determine which installer/process created the service and correlate with approved software deployment logs for the host.",
+      "evidence_refs": [
+        "EV-001",
+        "FND-003"
+      ],
+      "expected_security_benefit": "Distinguishes sanctioned software delivery from silent unauthorized installation.",
+      "operational_impact": "Read-only log/config queries; no state changes.",
+      "risk_of_no_action": "Missing silent installation could persist undetected and mask larger intrusion.",
+      "required_authorization": "None required for read-only correlation",
+      "execution_prerequisites": "Search Security/System logs around 2026-11-07T11:30:00Z–11:36:00Z for installer activity and service control manager actions.",
+      "verification_steps": "Correlate with CMDB/software inventory; if present as approved component → FP-verified; else escalate.",
+      "rollback_or_alternative": "If logs are unavailable, request EDR/software-inventory export from the asset owner."
+    },
+    {
+      "recommendation_id": "REC-003",
+      "title": "Narrowly-scoped detection tuning with audit trail",
+      "short_action": "Propose a narrow exception; keep the Sigma rule enabled.",
+      "priority": "medium",
+      "category": "Detection Engineering",
+      "rationale": "If verified as approved Xbox service: propose a narrowly scoped exception for this exact service/signer/path with mandatory dual-review ticket; never disable the Sigma rule globally.",
+      "evidence_refs": [
+        "EV-001",
+        "FND-001"
+      ],
+      "expected_security_benefit": "Prevents alert fatigue while retaining detection for unauthorized services.",
+      "operational_impact": "Requires owner-approved detection change with rollback.",
+      "risk_of_no_action": "Continued high-noise alerts drown real signal.",
+      "required_authorization": "Required: SOC owner approval + change ticket",
+      "execution_prerequisites": "Validated FP verdict; documented exception scope (exactly: service name, path, signer).",
+      "verification_steps": "Deploy exception in test mode first; alert on signer mismatch unchanged.",
+      "rollback_or_alternative": "Full rollback to prior rule immediately on any mismatch."
+    },
+    {
+      "recommendation_id": "REC-004",
+      "title": "Baseline and tamper monitoring for the service",
+      "short_action": "Record baseline and monitor for tampering.",
+      "priority": "medium",
+      "category": "Monitoring and Verification",
+      "rationale": "Record current binary hash, path, and config; alert on any change to binary/service configuration.",
+      "evidence_refs": [
+        "FND-001",
+        "FND-002"
+      ],
+      "expected_security_benefit": "Detects future tampering with the baseline installation.",
+      "operational_impact": "Read-only plus new alert rule (authorization required).",
+      "risk_of_no_action": "Silent replacement of the service binary post-FP closure.",
+      "required_authorization": "Required for adding the new monitor rule",
+      "execution_prerequisites": "Baseline captured; EDR/Sysmon config access.",
+      "verification_steps": "Hash drift alert fires on any binary modification.",
+      "rollback_or_alternative": "Remove monitor rule; revert baseline."
+    },
+    {
+      "recommendation_id": "REC-005",
+      "title": "Escalate on negative verification results",
+      "short_action": "Escalate if verification fails at any step.",
+      "priority": "high",
+      "category": "Escalation",
+      "rationale": "If any verification fails (bad signature, unknown publisher, unapproved installer, binary drift) → escalate to IR; treat as suspected persistence.",
+      "evidence_refs": [
+        "FND-002",
+        "FND-003"
+      ],
+      "expected_security_benefit": "Contains genuine threats before they deepen.",
+      "operational_impact": "IR engagement may include host isolation (requires explicit authorization).",
+      "risk_of_no_action": "Treating a true positive as noise.",
+      "required_authorization": "Required for isolation/containment",
+      "execution_prerequisites": "Completed REC-001/002 with negative result; owner authorization obtained.",
+      "verification_steps": "IR sign-off after containment; service binary quarantined/hash-blocked.",
+      "rollback_or_alternative": "If evidence remains ambiguous → escalate further; never close silently."
+    }
+  ],
+  "executive_summary": "A 'SIGMA - Service Installation' alert fired on host mr-robot at 15:23:41 | 3 December 2026 (Event ID 7045, severity high, risk score 73). The original event was retrieved exactly (1 document, retrieval status: complete) and records a Windows service installation: 'ChatGPT' (type 'user mode service', start type 'auto start', running as 'LocalSystem', path '\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"'). The structure is suitable for persistence with high local privileges, which is why the rule fired; no malicious indicators were observed in the retrieved evidence set; coverage is limited to one exact ancestor event and a bounded contextual search returning zero neighboring documents. AI and audited verdict agree (both FALSE POSITIVE) — agreement does not establish the service is benign; signature/publisher and installer-provenance checks remain outstanding before closure; analyst review is required. No investigative or containment action was executed by the pipeline.",
+  "missing_information": [
+    "Authenticode signature and publisher of the ImagePath binary (not present in retrieved evidence)",
+    "Installer-provenance: which process created the service and via which parent installer",
+    "Whether the service binary was present before the alert window (creation time/hash diff)",
+    "Asset software-inventory comparison (is the service an approved component?)",
+    "Post-installation behavior (no execution telemetry retrieved for the service process itself)"
+  ],
+  "conclusion": {
+    "what_happened": "A routine service-installation event fired the service-installation rule. No malicious indicators were observed in the retrieved evidence set. Coverage is limited to one exact ancestor event and a bounded contextual search returning zero neighboring documents.",
+    "what_was_confirmed": "FND-001 observed as fact (retrieved document — direct ancestor); FND-002 supported by retrieved field values; intent NOT established (FND-003 UNDETERMINED).",
+    "contradiction": "AI assessment and audited verdict agree (both FALSE POSITIVE); that agreement does NOT independently establish the activity is benign. Signature, publisher, and installation provenance remain to be verified before closure.",
+    "not_established": "Publisher signature and installation provenance of the relevant artifact; asset software-inventory comparison; absence of related activity is not proven by a zero-match retrieval; analyst review pending.",
+    "required_for_closure": "Signature/provenance verification of the relevant artifact; installer/parent-process correlation; explicit analyst sign-off. The audited verdict is authoritative; closure is NOT authorised by this report.",
+    "next_step": "Run Get-AuthenticodeSignature and verify the signer chain.",
+    "current_state": "A routine service-installation event fired the service-installation rule. No malicious indicators were observed in the retrieved evidence set. Coverage is limited to one exact ancestor event and a bounded contextual search returning zero neighboring documents.",
+    "agreement_note": "AI assessment and audited verdict agree (both FALSE POSITIVE); that agreement does NOT independently establish the activity is benign. Signature, publisher, and installation provenance remain to be verified before closure.",
+    "what_remains_unverified": "Publisher signature and installation provenance of the relevant artifact; asset software-inventory comparison; absence of related activity is not proven by a zero-match retrieval; analyst review pending."
+  },
+  "provenance": {
+    "collector": "siem_investigation_upgrade",
+    "schema": "investigation.canonical.v3",
+    "retrieval_status": "complete",
+    "es_indices": [
+      ".ds-winlogbeat-9.5.5-2026.11.10-000002"
+    ],
+    "correlation_window_seconds": {
+      "anchor": "2026-12-03T13:20:16.095000Z",
+      "anchor_field": "kibana.alert.original_time",
+      "from": "2026-12-03T13:10:16.095000Z",
+      "to": "2026-12-03T13:25:16.095000Z",
+      "before_s": 600,
+      "after_s": 300
+    },
+    "evidence_sources": [
+      ".ds-winlogbeat-9.5.5-2026.11.10-000002"
+    ],
+    "audit_trail": "audit.jsonl triage record (authoritative)",
+    "ai_model": "qwen2.5:3b",
+    "decision_source": "audited_triage",
+    "no_action_performed": true
+  },
+  "disclaimer": "AI analysis is an unverified recommendation; a human analyst must confirm all findings. No investigative or containment action was performed by the pipeline.",
+  "sigma_detection": {
+    "name": "SIGMA - Service Installation",
+    "rule_id": "4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461",
+    "uuid": "dc71a0c8-5a26-4ac2-bdab-3a38a2315cbb",
+    "type": "query",
+    "severity": "high",
+    "risk_score": 73,
+    "author": [
+      "Cyber Shield"
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-7045",
+      "https://attack.mitre.org/techniques/T1543/003/"
+    ],
+    "false_positives": [
+      "Legitimate software installation",
+      "Approved service deployment and updates"
+    ],
+    "threat": [
+      "{'framework': 'MITRE ATT&CK', 'tactic': {'id': 'TA0003', 'name': 'Persistence', 'reference': 'https://attack.mitre.org/tactics/TA0003'}, 'technique': [{'id': 'T1543', 'name': 'Create or Modify System Process', 'reference': 'https://attack.mitre.org/techniques/T1543', 'subtechnique': [{'id': 'T1543.003', 'name': 'Windows Service', 'reference': 'https://attack.mitre.org/techniques/T1543/003'}]}]}"
+    ],
+    "description": "Detects the installation of a Windows service, which may be associated with persistence or privilege escalation.",
+    "tags": [],
+    "indices": [
+      "apm-*-transaction*",
+      "auditbeat-*",
+      "endgame-*",
+      "filebeat-*",
+      "logs-*",
+      "packetbeat-*",
+      "traces-apm*",
+      "winlogbeat-*",
+      "-*elastic-cloud-logs-*"
+    ],
+    "created_at": "2026-10-16T23:21:23.874Z",
+    "interval": "5m"
+  },
+  "raw_source_values": {
+    "event.action": "None",
+    "event.category": null,
+    "event.code": "7045",
+    "event.provider": "Service Control Manager",
+    "event.outcome": null,
+    "winlog.channel": "System",
+    "winlog.computer_name": "MR-ROBOT",
+    "winlog.record_id": 92702,
+    "winlog.user.name": "SYSTEM",
+    "winlog.event_data.ServiceName": "ChatGPT",
+    "winlog.event_data.ServiceType": "user mode service",
+    "winlog.event_data.ImagePath": "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\"",
+    "winlog.event_data.StartType": "auto start",
+    "winlog.event_data.AccountName": "LocalSystem",
+    "host.name": "mr-robot",
+    "agent.name": "MR-ROBOT",
+    "agent.version": "9.5.5"
+  },
+  "field_provenance": {
+    "alert_id": "detected alert (Elasticsearch detection engine signals document)",
+    "alert_uuid": "detected alert (Elasticsearch detection engine signals document)",
+    "rule_name": "Sigma rule metadata (as stored in the alert document)",
+    "rule_id": "Sigma rule metadata",
+    "rule_uuid": "Sigma rule metadata (as stored in the alert document)",
+    "severity": "Sigma rule metadata (verbatim)",
+    "risk_score": "Sigma rule metadata (verbatim)",
+    "timestamp": "alert document — rule execution timestamp (detection time, UTC)",
+    "collected_at": "audit record collection time (poller ingestion, UTC)",
+    "status": "alert document",
+    "workflow_status": "alert document",
+    "host": "alert document / original event (winlog.computer_name)",
+    "event_id": "original event (winlog.event_id == 7045)",
+    "event_provider": "original event (winlog.provider_name)",
+    "event_channel": "original event (winlog.channel)",
+    "record_id": "original event (winlog.record_id)",
+    "service_name": "original event (winlog.event_data.ServiceName)",
+    "service_type": "original event (winlog.event_data.ServiceType)",
+    "service_start_type": "original event (winlog.event_data.StartType)",
+    "service_account": "original event (winlog.event_data.AccountName)",
+    "image_path": "original event (winlog.event_data.ImagePath)",
+    "event_action": "original event (event.action) — raw value was the literal string 'None'; displayed as Not available",
+    "event_category": "original event (event.category) — empty at source; displayed as Not available",
+    "audited_verdict": "audited triage decision (append-only audit.jsonl) — authoritative",
+    "ai_assessment": "AI model output (unverified, uncalibrated)",
+    "assessed_criticality": "deterministic calculation over evidence factors (privilege, persistence, severity, risk, completeness, verification)",
+    "security_impact": "deterministic assessment over evidence (privilege + persistence + asset role unavailable)"
+  },
+  "coverage": {
+    "ancestor_exact_fetch": "retrieved (exact ancestors; returned_count=1)",
+    "contextual_correlation": "searched_zero_results (bounded window; zero neighbours)",
+    "related_activity": "not established — zero results do NOT prove absence of related activity",
+    "not_searched": [
+      "no additional sources consulted (e.g. EDR telemetry, CMDB) — out of retrieval scope"
+    ],
+    "retrieval_errors": []
+  },
+  "consistency_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "verdict_after_validation": "FALSE_POSITIVE",
+    "requires_analyst_review": true,
+    "consistency_failed": false
+  }
+}
