@@ -1375,3 +1375,31 @@ It should be reconciled with the final source inventory, verified
 configuration, current production baseline, and final acceptance
 evidence before being presented as the definitive as-built
 documentation.
+
+## Repository Structure
+
+The organized source is grouped by function. The four evidence folders are documented separately; real alert, host, and chat artifacts remain in the project owner's local source tree because the originals contain sensitive operational context.
+
+| Folder | Purpose |
+|---|---|
+| [01-infrastructure-siem](01-infrastructure-siem/README.md) | SIEM event pipeline, Winlogbeat reference, and sanitized configuration examples. |
+| [02-detection-engineering](02-detection-engineering/README.md) | Sigma detection rules. |
+| [03-alert-monitoring-query-engine](03-alert-monitoring-query-engine/README.md) | Alert browsing, natural-language query, and SIEM status helpers. |
+| [04-evidence-collection-correlation](04-evidence-collection-correlation/README.md) | Event evidence collection and correlation pipeline. |
+| [05-ai-investigation-engine](05-ai-investigation-engine/README.md) | Investigation runtime, knowledge base, and SOC assistant modules. |
+| [06-reporting-engine](06-reporting-engine/README.md) | Structured and rendered investigation report generation. |
+| [07-telegram-bot-integration](07-telegram-bot-integration/README.md) | Telegram bot, notification, intent, HTML, and state helpers. |
+| [08-shared-core-testing-deployment](08-shared-core-testing-deployment/README.md) | Cross-component dependency map and publication audit; no independent test/deployment harness was supplied in the source set. |
+| [Investigation Reports](Investigation%20Reports/README.md) | Manifest for the locally retained four-format investigation reports. |
+| [MD Investigation Report](MD%20Investigation%20Report/README.md) | Inventory of nine locally retained Markdown investigation screenshots. |
+| [Telegram Alert Monitoring](Telegram%20Alert%20Monitoring/README.md) | Manifest for locally retained alert-monitoring evidence. |
+| [Telegram Investigation Workflow & Generated Reports Delivery](Telegram%20Investigation%20Workflow%20%26%20Generated%20Reports%20Delivery/README.md) | Inventory for locally retained investigation response screenshots and report-delivery evidence. |
+
+### Investigation demonstration evidence
+
+- [Investigation Reports](Investigation%20Reports/README.md)
+- [MD Investigation Report](MD%20Investigation%20Report/README.md)
+- [Telegram Alert Monitoring](Telegram%20Alert%20Monitoring/README.md)
+- [Telegram Investigation Workflow & Generated Reports Delivery](Telegram%20Investigation%20Workflow%20%26%20Generated%20Reports%20Delivery/README.md)
+
+Evidence manifests are not substitutes for the original artifacts. The source screenshots and reports were accounted for locally but are not published in this public repository because they contain real telemetry and conversation context. No screenshots or reports were altered or fabricated.
