@@ -1,0 +1,45 @@
+title: Indicator Removal - Windows Event Log Clearing
+id: c7b94d21-4f12-4d2a-8921-6d7d24a50101
+status: stable
+description: Detects Windows event log clearing using provider- and channel-specific Windows events, wevtutil process creation, or PowerShell script block telemetry.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+author: SOC Automation & Detection Engineering Team
+date: 2026-10-16
+logsource:
+  product: windows
+detection:
+  selection_evt_system:
+    winlog.channel: System
+    event.provider: Microsoft-Windows-Eventlog
+    event.code: 104
+  selection_evt_security:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Eventlog
+    event.code: 1102
+  selection_cmd:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.executable.caseless|endswith:
+      - '\wevtutil.exe'
+    process.command_line|contains:
+      - ' cl '
+      - ' cl'
+  selection_ps:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains:
+      - 'wevtutil'
+      - 'Clear-EventLog'
+      - 'Limit-EventLog'
+  condition: selection_evt_system or selection_evt_security or selection_cmd or selection_ps
+falsepositives:
+  - Administrative maintenance scripts or disk cleanup automations
+level: high
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005

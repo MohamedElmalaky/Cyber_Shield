@@ -1,0 +1,30 @@
+title: Service Installation
+id: 4d0e6f35-8ab7-4c49-be53-9f2a7c0d8461
+status: experimental
+description: Detects Windows service installation using the System Service Control Manager event or the Security auditing event.
+references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create
+  - https://attack.mitre.org/techniques/T1543/003/
+author: Cyber Shield
+date: 2026-10-17
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.privilege-escalation
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_system_7045:
+    event.provider: Service Control Manager
+    winlog.channel: System
+    event.code: 7045
+  selection_security_4697:
+    event.provider: Microsoft-Windows-Security-Auditing
+    winlog.channel: Security
+    event.code: 4697
+  condition: selection_system_7045 or selection_security_4697
+falsepositives:
+  - Legitimate software installation
+  - Approved service deployment and updates
+level: high

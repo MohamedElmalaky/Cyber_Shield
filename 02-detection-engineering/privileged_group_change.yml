@@ -1,0 +1,29 @@
+title: Privileged Group Membership Change
+id: 2b8f4d13-6e95-4a27-9c31-7f0a5e8d6249
+status: experimental
+description: Detects additions to Windows security-enabled global, local, or universal groups from the Security auditing provider.
+references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+  - https://attack.mitre.org/techniques/T1098/
+author: Cyber Shield
+date: 2026-10-17
+tags:
+  - attack.persistence
+  - attack.t1098
+  - attack.privilege-escalation
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event.provider: Microsoft-Windows-Security-Auditing
+    winlog.channel: Security
+    event.code:
+      - 4728
+      - 4732
+      - 4756
+  condition: selection
+falsepositives:
+  - Approved identity and access management changes
+  - Legitimate administrator group maintenance
+level: medium
