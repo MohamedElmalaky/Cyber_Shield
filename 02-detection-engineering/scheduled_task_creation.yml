@@ -1,0 +1,24 @@
+
+title: Scheduled Task Creation
+id: 3c9d5e24-7fa6-4b38-ad42-8e1f6b9c7350
+status: experimental
+description: Detects the creation of a scheduled task on Windows systems using the Security auditing event.
+references:
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Cyber Shield
+date: 2026-10-17
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+    condition: selection
+falsepositives:
+    - Legitimate scheduled task creation by administrators
+    - Software installation and maintenance
+level: medium

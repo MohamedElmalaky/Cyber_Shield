@@ -1,0 +1,39 @@
+title: PowerShell Download and Execute
+id: 1a7e3c92-5d84-4f16-bb20-8e6d9a2c5031
+status: experimental
+description: Detects PowerShell script-block events that download remote content and execute or dynamically evaluate it.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Cyber Shield
+date: 2026-10-17
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_download:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains:
+      - 'DownloadString'
+      - 'DownloadFile'
+      - 'Invoke-WebRequest'
+      - 'Start-BitsTransfer'
+      - 'Net.WebClient'
+      - 'iwr '
+  selection_execute:
+    powershell.file.script_block_text|contains:
+      - 'Invoke-Expression'
+      - 'IEX '
+      - 'Start-Process'
+      - 'ScriptBlock]::Create'
+  condition: selection_download and selection_execute
+falsepositives:
+  - Legitimate software deployment and update scripts
+level: high

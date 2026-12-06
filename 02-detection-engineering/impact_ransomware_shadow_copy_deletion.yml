@@ -1,0 +1,44 @@
+title: Inhibit System Recovery - Volume Shadow Copy Deletion
+id: e8a32b14-913a-4f51-b827-4c5b16e80202
+status: stable
+description: Detects process creation or PowerShell script-block activity that deletes Volume Shadow Copies.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: SOC Automation & Detection Engineering Team
+date: 2026-10-16
+logsource:
+  product: windows
+detection:
+  selection_vssadmin:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.executable.caseless|endswith:
+      - '\vssadmin.exe'
+    process.command_line|contains|all:
+      - 'delete'
+      - 'shadow'
+  selection_wmic:
+    winlog.channel: Security
+    event.provider: Microsoft-Windows-Security-Auditing
+    event.code: 4688
+    process.executable.caseless|endswith:
+      - '\wmic.exe'
+    process.command_line|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  selection_ps:
+    winlog.channel: Microsoft-Windows-PowerShell/Operational
+    event.provider: Microsoft-Windows-PowerShell
+    event.code: 4104
+    powershell.file.script_block_text|contains|all:
+      - 'vssadmin'
+      - 'delete'
+      - 'shadow'
+  condition: selection_vssadmin or selection_wmic or selection_ps
+falsepositives:
+  - Rare enterprise backup software performing legitimate shadow copy management
+level: critical
+tags:
+  - attack.impact
+  - attack.t1490
