@@ -11,8 +11,8 @@ This audit records the clean consolidation candidate prepared from the latest pu
 - Baseline commit inspected: 7da70c47849ee42e734781a495748361b775a75a
 - Previously uploaded source branch: integration/cyber-shield-source-organization
 - Previously uploaded branch tip inspected: 2c8d5e47744ae6663a10090dcd507db9c84b5751
-- Candidate integration branch: integration/cyber-shield-main-20261206 (to be created from the inspected main)
-- Pull request, merge commit, and final main commit: pending remote publication and verification
+- Candidate integration branch: integration/cyber-shield-main-20261206 (created from the inspected main)
+- Pull request #2 was merged. The merge commit is 1887144bfad21f0882fe801a1d8825022f50a1c4; this is the verified main commit for the consolidation merge.
 - No force-push, history rewrite, branch deletion, or reset was performed.
 
 The candidate starts from the existing main so its existing README history and the v19 archive/checksum are retained. The earlier source branch will remain intact. Its commits are not merged into main; the curated current tree is copied onto a new branch from main to avoid carrying its earlier pre-sanitization file versions into main.
@@ -75,15 +75,17 @@ The pattern scan is a targeted scan, not a guarantee that every possible secret 
 
 ## Release assets and remote verification
 
-The inspected baseline main contains CYBER_SHIELD_FINAL_RELEASE_20261205_v19.zip and FINAL_RELEASE_SHA256_v19.txt; the candidate is based on that commit and does not replace either file. After publication, the pull request diff and remote main tree must be checked to confirm these paths remain present and all twelve folders appear directly at the root.
+The inspected baseline main contains CYBER_SHIELD_FINAL_RELEASE_20261205_v19.zip and FINAL_RELEASE_SHA256_v19.txt; the candidate is based on that commit and does not replace either file. Verified after merge: remote main contains both v19 release paths, all twelve requested folders directly at the root, the updated README, and this audit. The recursive remote tree contains 55 files and was not truncated.
 
 ## Publication record
 
 - Candidate branch: integration/cyber-shield-main-20261206
-- Branch commit: pending
-- Pull request URL: pending
-- Merge commit hash: pending
-- Final remote main commit: pending
-- Final GitHub verification: pending
+- Integration branch tip at merge: b74d40897efe8c5a2bafc1ab43ac7707b7a0b6bc
+- Pull request: https://github.com/MohamedElmalaky/Cyber_Shield/pull/2
+- Pull request title: Organize Cyber Shield source on main
+- Pull request result: merged; 14 commits; 53 files changed; 45,066 additions; 0 deletions; no conflicts; GitHub reported mergeable state clean. GitHub reported 0 configured checks and 0 reviews.
+- Merge commit and verified main commit for the consolidation: 1887144bfad21f0882fe801a1d8825022f50a1c4
+- Final GitHub verification: successful. Main contains the twelve required folders and the v19 ZIP/checksum. The old source branch and the new integration branch remain present.
 
-No publication success is claimed in this preparation-stage copy of the audit. Update this record with GitHub's observed commit/PR values after the remote merge, then verify the final remote tree.
+The audit metadata amendment is committed after the consolidation merge so this file can record the observed pull request and merge commit. The latest main commit after this documentation-only amendment is available in GitHub history and is reported in the final handoff.
+
